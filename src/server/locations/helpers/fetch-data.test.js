@@ -24,17 +24,17 @@ describe('fetchMeasurements edge branches', () => {
       optionsEphemeralProtected: {},
       nodeEnv: 'development'
     }
-    const result = await fetchMeasurements(51.5, -0.1, true, {
+    const result = await fetchMeasurements(51.5, -0.1, {
       ...di,
       request: {}
     })
     expect(result).toEqual([{ measurement: 'dev' }])
     expect(di.logger.info).toHaveBeenCalledWith(
-      expect.stringContaining('New Ricardo measurements API URL:')
+      expect.stringContaining('Data fetched successfully.')
     )
   })
 
-  it('calls old measurements API if useNewRicardoMeasurementsEnabled is false', async () => {
+  /*   it('calls old measurements API if useNewRicardoMeasurementsEnabled is false', async () => {
     const di = {
       isTestMode: () => false,
       logger: { info: vi.fn(), error: vi.fn() },
@@ -44,7 +44,7 @@ describe('fetchMeasurements edge branches', () => {
       optionsEphemeralProtected: {},
       nodeEnv: 'production'
     }
-    const result = await fetchMeasurements(51.5, -0.1, false, {
+    const result = await fetchMeasurements(51.5, -0.1, {
       ...di,
       request: {}
     })
@@ -52,7 +52,7 @@ describe('fetchMeasurements edge branches', () => {
     expect(di.logger.info).toHaveBeenCalledWith(
       'Old measurements API URL: old-url'
     )
-  })
+  }) */
 })
 
 describe('fetchForecasts edge branches', () => {
@@ -195,7 +195,7 @@ describe('fetchMeasurements additional coverage', () => {
       logger: { info: vi.fn(), error: vi.fn() },
       config: {
         get: vi.fn((key) => {
-          if (key === 'measurementsApiUrl') throw new Error('fail')
+          if (key === 'ricardoMeasurementsApiUrl') throw new Error('fail')
           return 'mock-url'
         })
       },
@@ -204,7 +204,7 @@ describe('fetchMeasurements additional coverage', () => {
       optionsEphemeralProtected: {},
       nodeEnv: 'production'
     }
-    const result = await fetchMeasurements(51.5, -0.1, false, {
+    const result = await fetchMeasurements(51.5, -0.1, {
       ...di,
       request: {}
     })
@@ -222,7 +222,7 @@ describe('fetchMeasurements additional coverage', () => {
       optionsEphemeralProtected: {},
       nodeEnv: 'production'
     }
-    const result = await fetchMeasurements(51.5, -0.1, false, {
+    const result = await fetchMeasurements(51.5, -0.1, {
       ...di,
       request: {}
     })
@@ -394,34 +394,12 @@ describe('fetchMeasurements error handling', () => {
       optionsEphemeralProtected: {},
       nodeEnv: 'production'
     }
-    const result = await fetchMeasurements(51.5, -0.1, false, {
+    const result = await fetchMeasurements(51.5, -0.1, {
       ...di,
       request: {}
     })
     expect(result).toEqual([])
     expect(di.logger.error).toHaveBeenCalledWith('Error fetching data: fail')
-  })
-
-  it('throws if config.get throws', async () => {
-    const di = {
-      isTestMode: () => false,
-      logger: { info: vi.fn(), error: vi.fn() },
-      config: {
-        get: vi.fn(() => {
-          throw new Error('config fail')
-        })
-      },
-      catchFetchError: vi.fn(),
-      options: {},
-      optionsEphemeralProtected: {},
-      nodeEnv: 'production'
-    }
-    await expect(
-      fetchMeasurements(51.5, -0.1, false, {
-        ...di,
-        request: {}
-      })
-    ).rejects.toThrow('config fail')
   })
 })
 

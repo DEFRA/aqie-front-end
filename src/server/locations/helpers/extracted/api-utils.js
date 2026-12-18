@@ -297,23 +297,6 @@ function buildLocalMeasurementsUrlAndOpts(
   }
 }
 
-function resolveMeasurementsSelectionInput(
-  useNewRicardoMeasurementsEnabledOrDi,
-  diOverride
-) {
-  if (typeof useNewRicardoMeasurementsEnabledOrDi === 'boolean') {
-    return {
-      useNewRicardoMeasurementsEnabled: useNewRicardoMeasurementsEnabledOrDi,
-      di: diOverride || {}
-    }
-  }
-
-  return {
-    useNewRicardoMeasurementsEnabled: true,
-    di: useNewRicardoMeasurementsEnabledOrDi || {}
-  }
-}
-
 function resolveMeasurementsDependencies(di) {
   return {
     resolvedConfig: di.config || di.injectedConfig || config,
@@ -368,46 +351,17 @@ function buildNewRicardoMeasurementsSelection({
   )
 }
 
-function buildOldMeasurementsSelection(
-  resolvedConfig,
-  resolvedLogger,
-  resolvedOptions
-) {
-  const measurementsAPIurl = resolvedConfig.get('measurementsApiUrl')
-  resolvedLogger.info(`Old measurements API URL: ${measurementsAPIurl}`)
-  return buildRemoteMeasurementsUrlAndOpts(measurementsAPIurl, resolvedOptions)
-}
-
 // Helper to select API URL and options for Ricardo measurements
-function selectMeasurementsUrlAndOptions(
-  latitude,
-  longitude,
-  useNewRicardoMeasurementsEnabledOrDi,
-  diOverride
-) {
-  const { useNewRicardoMeasurementsEnabled, di } =
-    resolveMeasurementsSelectionInput(
-      useNewRicardoMeasurementsEnabledOrDi,
-      diOverride
-    )
-
+function selectMeasurementsUrlAndOptions(latitude, longitude, diOverride) {
   const {
     resolvedConfig,
     resolvedLogger,
     resolvedOptionsEphemeralProtected,
     resolvedOptions,
     request
-  } = resolveMeasurementsDependencies(di)
+  } = resolveMeasurementsDependencies(diOverride) //resolveMeasurementsDependencies(di)
 
   const isProduction = Boolean(config.get('isProduction'))
-
-  if (!useNewRicardoMeasurementsEnabled) {
-    return buildOldMeasurementsSelection(
-      resolvedConfig,
-      resolvedLogger,
-      resolvedOptions
-    )
-  }
 
   return buildNewRicardoMeasurementsSelection({
     latitude,

@@ -180,36 +180,18 @@ const resolveMeasurementsDependencies = (di) => ({
   isTestMode: typeof di.isTestMode === 'function' ? di.isTestMode : isTestMode
 })
 
-const selectMeasurementsRequestData = ({
-  latitude,
-  longitude,
-  useNewRicardoMeasurementsEnabled,
-  deps,
-  di,
-  isLegacySignature
-}) => {
+const selectMeasurementsRequestData = ({ latitude, longitude, deps, di }) => {
   try {
-    const selection = selectMeasurementsUrlAndOptions(
-      latitude,
-      longitude,
-      useNewRicardoMeasurementsEnabled,
-      {
-        config: deps.config,
-        logger: deps.logger,
-        optionsEphemeralProtected: deps.optionsEphemeralProtected,
-        options: deps.options,
-        request: di.request
-      }
-    )
+    const selection = selectMeasurementsUrlAndOptions(latitude, longitude, {
+      config: deps.config,
+      logger: deps.logger,
+      optionsEphemeralProtected: deps.optionsEphemeralProtected,
+      options: deps.options,
+      request: di.request
+    })
 
     return { url: selection.url, opts: selection.opts }
   } catch (err) {
-    if (
-      isLegacySignature &&
-      String(err?.message || '').includes('config fail')
-    ) {
-      throw err
-    }
     deps.logger.error(`Unexpected error in fetchMeasurements: ${err.message}`)
     return null
   }
