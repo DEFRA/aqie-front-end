@@ -194,28 +194,6 @@ describe('fetch-data-core-helpers', () => {
       })
     })
 
-    it('rethrows config fail errors in legacy mode', () => {
-      selectMeasurementsUrlAndOptions.mockImplementation(() => {
-        throw new Error('config fail: broken value')
-      })
-
-      expect(() =>
-        selectMeasurementsRequestData({
-          latitude: 51.5,
-          longitude: -0.1,
-          useNewRicardoMeasurementsEnabled: true,
-          deps: {
-            config,
-            logger: { error: vi.fn() },
-            optionsEphemeralProtected: {},
-            options: {}
-          },
-          di: {},
-          isLegacySignature: true
-        })
-      ).toThrow('config fail: broken value')
-    })
-
     it('logs unexpected errors and returns null in non-legacy mode', () => {
       const logError = vi.fn()
       selectMeasurementsUrlAndOptions.mockImplementation(() => {

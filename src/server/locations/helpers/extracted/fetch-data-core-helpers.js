@@ -115,7 +115,6 @@ const selectMeasurementsRequestData = ({
     const selection = selectMeasurementsUrlAndOptions(
       latitude,
       longitude,
-      useNewRicardoMeasurementsEnabled,
       {
         config: deps.config,
         logger: deps.logger,
@@ -127,12 +126,6 @@ const selectMeasurementsRequestData = ({
 
     return { url: selection.url, opts: selection.opts }
   } catch (err) {
-    if (
-      isLegacySignature &&
-      String(err?.message || '').includes('config fail')
-    ) {
-      throw err
-    }
     deps.logger.error(`Unexpected error in fetchMeasurements: ${err.message}`)
     return null
   }

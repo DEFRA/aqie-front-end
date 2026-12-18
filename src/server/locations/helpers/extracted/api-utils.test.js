@@ -234,7 +234,7 @@ describe('api-utils', () => {
       const mockOptions = { headers: {} }
       const mockRequest = { headers: { host: 'example.com' } }
 
-      const result = selectMeasurementsUrlAndOptions(51.5074, -0.1278, true, {
+      const result = selectMeasurementsUrlAndOptions(51.5074, -0.1278, {
         injectedConfig: mockConfig,
         injectedLogger: mockLogger,
         injectedOptionsEphemeralProtected: mockOptionsEphemeralProtected,
@@ -248,25 +248,6 @@ describe('api-utils', () => {
       expect(result.url).toContain('page=1')
       expect(result.url).toContain('latest-measurement=true')
       expect(mockLogger.info).toHaveBeenCalled()
-    })
-
-    it('should use old measurements API when feature disabled', () => {
-      mockConfig.get.mockReturnValue('http://old.measurements.api.com')
-      const mockOptions = { headers: {} }
-
-      const result = selectMeasurementsUrlAndOptions(51.5074, -0.1278, false, {
-        injectedConfig: mockConfig,
-        injectedLogger: mockLogger,
-        injectedOptionsEphemeralProtected: {},
-        injectedOptions: mockOptions,
-        request: {}
-      })
-
-      expect(result.url).toBe('http://old.measurements.api.com')
-      expect(result.opts.headers['Content-Type']).toBe('application/json')
-      expect(mockLogger.info).toHaveBeenCalledWith(
-        'Old measurements API URL: http://old.measurements.api.com'
-      )
     })
 
     it('should format coordinates to 6 decimal places', () => {
@@ -298,7 +279,7 @@ describe('api-utils', () => {
       const mockOptionsEphemeralProtected = { headers: {} }
       const mockRequest = { headers: { host: 'localhost:3000' } }
 
-      const result = selectMeasurementsUrlAndOptions(51.5074, -0.1278, true, {
+      const result = selectMeasurementsUrlAndOptions(51.5074, -0.1278, {
         injectedConfig: mockConfig,
         injectedLogger: mockLogger,
         injectedOptionsEphemeralProtected: mockOptionsEphemeralProtected,
@@ -315,7 +296,7 @@ describe('api-utils', () => {
       global.URLSearchParams = undefined
 
       expect(() =>
-        selectMeasurementsUrlAndOptions(51.5074, -0.1278, true, {
+        selectMeasurementsUrlAndOptions(51.5074, -0.1278, {
           injectedConfig: mockConfig,
           injectedLogger: mockLogger,
           injectedOptionsEphemeralProtected: {},
@@ -333,7 +314,7 @@ describe('api-utils', () => {
         .mockReturnValueOnce(null)
       const mockRequest = { headers: { host: 'localhost:3000' } }
 
-      const result = selectMeasurementsUrlAndOptions(51.5074, -0.1278, true, {
+      const result = selectMeasurementsUrlAndOptions(51.5074, -0.1278, {
         injectedConfig: mockConfig,
         injectedLogger: mockLogger,
         injectedOptionsEphemeralProtected: {},
@@ -355,7 +336,7 @@ describe('api-utils', () => {
         return null
       })
 
-      const result = selectMeasurementsUrlAndOptions(51.5074, -0.1278, true, {
+      const result = selectMeasurementsUrlAndOptions(51.5074, -0.1278, {
         injectedConfig: mockConfig,
         injectedLogger: mockLogger,
         injectedOptionsEphemeralProtected: {
