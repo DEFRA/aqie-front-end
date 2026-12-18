@@ -103,14 +103,7 @@ const resolveMeasurementsDependencies = ({ di, logger }) => ({
   isTestMode: typeof di.isTestMode === 'function' ? di.isTestMode : isTestMode
 })
 
-const selectMeasurementsRequestData = ({
-  latitude,
-  longitude,
-  useNewRicardoMeasurementsEnabled,
-  deps,
-  di,
-  isLegacySignature
-}) => {
+const selectMeasurementsRequestData = ({ latitude, longitude, deps, di }) => {
   try {
     const selection = selectMeasurementsUrlAndOptions(latitude, longitude, {
       config: deps.config,
