@@ -401,7 +401,7 @@ export const config = convict({
     default: '',
     env: 'EPHEMERAL_PROTECTED_PERF_TEST_API_URL'
   },
-  
+
   ricardoMeasurementsApiUrl: {
     doc: 'New Ricardo API url',
     format: String,

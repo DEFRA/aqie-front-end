@@ -297,23 +297,6 @@ function buildLocalMeasurementsUrlAndOpts(
   }
 }
 
-function resolveMeasurementsSelectionInput(
-  useNewRicardoMeasurementsEnabledOrDi,
-  diOverride
-) {
-  if (typeof useNewRicardoMeasurementsEnabledOrDi === 'boolean') {
-    return {
-      useNewRicardoMeasurementsEnabled: useNewRicardoMeasurementsEnabledOrDi,
-      di: diOverride || {}
-    }
-  }
-
-  return {
-    useNewRicardoMeasurementsEnabled: true,
-    di: useNewRicardoMeasurementsEnabledOrDi || {}
-  }
-}
-
 function resolveMeasurementsDependencies(di) {
   return {
     resolvedConfig: di.config || di.injectedConfig || config,
@@ -368,13 +351,8 @@ function buildNewRicardoMeasurementsSelection({
   )
 }
 
-
 // Helper to select API URL and options for Ricardo measurements
-function selectMeasurementsUrlAndOptions(
-  latitude,
-  longitude,
-  diOverride
-) {
+function selectMeasurementsUrlAndOptions(latitude, longitude, diOverride) {
   const {
     resolvedConfig,
     resolvedLogger,
@@ -384,7 +362,6 @@ function selectMeasurementsUrlAndOptions(
   } = resolveMeasurementsDependencies(diOverride) //resolveMeasurementsDependencies(di)
 
   const isProduction = Boolean(config.get('isProduction'))
-
 
   return buildNewRicardoMeasurementsSelection({
     latitude,

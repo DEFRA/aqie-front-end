@@ -199,7 +199,6 @@ const selectMeasurementsRequestData = ({
 
     return { url: selection.url, opts: selection.opts }
   } catch (err) {
-   
     deps.logger.error(`Unexpected error in fetchMeasurements: ${err.message}`)
     return null
   }

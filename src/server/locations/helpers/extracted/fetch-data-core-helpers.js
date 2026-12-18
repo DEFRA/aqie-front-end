@@ -112,17 +112,13 @@ const selectMeasurementsRequestData = ({
   isLegacySignature
 }) => {
   try {
-    const selection = selectMeasurementsUrlAndOptions(
-      latitude,
-      longitude,
-      {
-        config: deps.config,
-        logger: deps.logger,
-        optionsEphemeralProtected: deps.optionsEphemeralProtected,
-        options: deps.options,
-        request: di.request
-      }
-    )
+    const selection = selectMeasurementsUrlAndOptions(latitude, longitude, {
+      config: deps.config,
+      logger: deps.logger,
+      optionsEphemeralProtected: deps.optionsEphemeralProtected,
+      options: deps.options,
+      request: di.request
+    })
 
     return { url: selection.url, opts: selection.opts }
   } catch (err) {
